@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TABU – BEST</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+ 
+  <!-- Flash overlay -->
+  <div class="flash" id="flash"></div>
+ 
+  <!-- ===== HOME SCREEN ===== -->
+  <div class="screen active" id="homeScreen">
+    <div class="home-title">TABU</div>
+    <div class="home-sub">Piri Reis</div>
+ 
+    <div class="settings-panel">
+      <div class="input-group">
+        <label>Takım 1 Adı</label>
+        <input type="text" id="team1Name" placeholder="Takım Kırmızı" maxlength="15">
+      </div>
+      <div class="input-group">
+        <label>Takım 2 Adı</label>
+        <input type="text" id="team2Name" placeholder="Takım Mavi" maxlength="15">
+      </div>
+      <div class="input-group">
+        <label>Tur Süresi</label>
+        <div class="time-options">
+          <button class="time-btn" data-time="30">30s</button>
+          <button class="time-btn selected" data-time="60">60s</button>
+          <button class="time-btn" data-time="90">90s</button>
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Tur Sayısı (her takım)</label>
+        <div class="time-options">
+          <button class="time-btn selected" data-rounds="2">2</button>
+          <button class="time-btn" data-rounds="3">3</button>
+          <button class="time-btn" data-rounds="4">4</button>
+        </div>
+      </div>
+      <button class="btn-start" onclick="startGame()">OYUNU BAŞLAT</button>
+    </div>
+  </div>
+ 
+  <!-- ===== TURN SCREEN ===== -->
+  <div class="screen" id="turnScreen">
+    <div class="turn-badge">Sıradaki Tur</div>
+    <div class="turn-team" id="turnTeamName">Takım 1</div>
+    <div style="font-size:3rem">🎯</div>
+    <div class="turn-instruction">
+      Kelimeleri <strong>yasak sözcükleri kullanmadan</strong> takım arkadaşına anlat!
+    </div>
+    <button class="btn-ready" onclick="startTurn()">HAZIRIM →</button>
+  </div>
+ 
+  <!-- ===== PLAY SCREEN ===== -->
+  <div class="screen" id="playScreen">
+    <div class="game-header">
+      <div class="logo">TABU</div>
+      <div class="score-board">
+        <div class="score-box team1">
+          <div class="team-name" id="hdr1">T1</div>
+          <div class="score-val" id="hdrScore1">0</div>
+        </div>
+        <div class="score-box team2">
+          <div class="team-name" id="hdr2">T2</div>
+          <div class="score-val" id="hdrScore2">0</div>
+        </div>
+      </div>
+      <div class="timer-display" id="timerDisplay">60</div>
+    </div>
+ 
+    <div class="play-content">
+      <div class="round-stats">
+        <div class="stat-pill">
+          <div class="stat-label">Doğru</div>
+          <div class="stat-num correct-count" id="roundCorrect">0</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Tabu</div>
+          <div class="stat-num tabu-count" id="roundTabu">0</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Pas</div>
+          <div class="stat-num skip-count" id="roundSkip">0</div>
+        </div>
+      </div>
+ 
+      <div class="card-container">
+        <div class="tabu-card" id="tabuCard">
+          <div class="card-header">
+            <div class="card-label">Kelime</div>
+            <div class="card-word" id="mainWord">—</div>
+          </div>
+          <div class="tabu-label">
+            <div class="ban-icon">🚫</div>
+            <span>Yasak Kelimeler</span>
+          </div>
+          <div class="forbidden-list" id="forbiddenList"></div>
+        </div>
+      </div>
+ 
+      <div class="action-btns">
+        <button class="btn-skip" onclick="skipWord()">
+          <span class="btn-icon">⏭</span>
+          PAS
+        </button>
+        <button class="btn-correct" onclick="correctWord()">
+          <span class="btn-icon">✓</span>
+          DOĞRU
+        </button>
+        <button class="btn-tabu" onclick="tabuWord()">
+          <span class="btn-icon">🚫</span>
+          TABU
+        </button>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ===== ROUND END SCREEN ===== -->
+  <div class="screen" id="roundEndScreen">
+    <div class="round-result-title" id="roundEndTeam">Tur Sonu</div>
+    <div class="round-points" id="roundEndPoints">+0</div>
+ 
+    <div class="round-breakdown">
+      <div class="breakdown-row">
+        <span class="bd-label">✅ Doğru Kelime</span>
+        <span class="bd-val correct-count" id="bdCorrect">0 × +1</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="bd-label">🚫 Tabu Kullanımı</span>
+        <span class="bd-val tabu-count" id="bdTabu">0 × -1</span>
+      </div>
+      <div class="breakdown-row">
+        <span class="bd-label">⏭ Pas</span>
+        <span class="bd-val skip-count" id="bdSkip">0 × 0</span>
+      </div>
+      <hr style="border-color:rgba(255,255,255,0.1)">
+      <div class="breakdown-row" style="font-size:1.1rem;font-weight:900;">
+        <span>Toplam Puan</span>
+        <span id="bdTotal" style="color:var(--accent)">0</span>
+      </div>
+    </div>
+ 
+    <button class="btn-next-turn" id="nextTurnBtn" onclick="nextTurn()">SONRAKI TUR →</button>
+  </div>
+ 
+  <!-- ===== FINAL SCREEN ===== -->
+  <div class="screen" id="finalScreen">
+    <div class="winner-badge">🏆</div>
+    <div class="winner-label">Kazanan Takım</div>
+    <div class="winner-name" id="winnerName">—</div>
+ 
+    <div class="final-scores" id="finalScores"></div>
+ 
+    <button class="btn-restart" onclick="restartGame()">YENİDEN OYNA</button>
+  </div>
+ 
+</div><!-- /wrapper -->
+ 
+<script src="app.js"></script>
+</body>
+</html>

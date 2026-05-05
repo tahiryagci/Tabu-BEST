@@ -1,0 +1,670 @@
+/* ===== CSS VARIABLES ===== */
+:root {
+  --red: #ff6b8a;
+  --dark: #f0e6ff;
+  --darker: #faf5ff;
+  --card: #ffffff;
+  --accent: #ff8c42;
+  --green: #00b4a0;
+  --white: #2d2d44;
+  --gray: #7a7a9a;
+}
+ 
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ 
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--darker);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+ 
+/* Background gradient pattern */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,107,138,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(0,180,160,0.12) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+ 
+.wrapper {
+  position: relative;
+  z-index: 1;
+}
+ 
+/* ===== SCREENS ===== */
+.screen {
+  display: none;
+  min-height: 100vh;
+}
+ 
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+ 
+/* ===== FLASH OVERLAY ===== */
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+ 
+.flash.green  { background: rgba(0,180,160,0.2); }
+.flash.red    { background: rgba(255,107,138,0.22); }
+.flash.show   { opacity: 1; }
+ 
+/* ===== GAME HEADER ===== */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(255,107,138,0.3);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+ 
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 4px;
+  color: var(--red);
+  text-shadow: 0 0 20px rgba(255,107,138,0.4);
+}
+ 
+/* Score board */
+.score-board {
+  display: flex;
+  gap: 20px;
+}
+ 
+.score-box {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 8px 16px;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.08);
+  min-width: 80px;
+}
+ 
+.score-box .team-name {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gray);
+  margin-bottom: 2px;
+}
+ 
+.score-box .score-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+ 
+.score-box.team1 .score-val { color: var(--red); }
+.score-box.team2 .score-val { color: var(--green); }
+ 
+/* Timer */
+.timer-display {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 3px;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(255,140,66,0.3);
+  transition: color 0.3s;
+}
+ 
+.timer-display.danger {
+  color: var(--red);
+  animation: pulse 0.5s infinite alternate;
+}
+ 
+/* ===== ANIMATIONS ===== */
+@keyframes pulse {
+  from { text-shadow: 0 0 10px rgba(255,107,138,0.5); }
+  to   { text-shadow: 0 0 30px rgba(255,107,138,1); }
+}
+ 
+@keyframes flicker {
+  0%,95%,100% { opacity: 1; }
+  96% { opacity: 0.8; }
+  97% { opacity: 1; }
+  98% { opacity: 0.6; }
+}
+ 
+@keyframes cardIn {
+  from { transform: scale(0.8) rotateY(-20deg); opacity: 0; }
+  to   { transform: scale(1) rotateY(0deg); opacity: 1; }
+}
+ 
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-10px); }
+}
+ 
+/* ===== HOME SCREEN ===== */
+#homeScreen {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px;
+  gap: 40px;
+}
+ 
+.home-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 20vw, 10rem);
+  letter-spacing: 10px;
+  line-height: 1;
+  color: var(--red);
+  text-shadow: 0 0 60px rgba(255,107,138,0.4), 3px 3px 0 #ffb3c6;
+  animation: flicker 4s infinite;
+}
+ 
+.home-sub {
+  font-size: 1rem;
+  color: var(--gray);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: -20px;
+}
+ 
+/* Settings panel */
+.settings-panel {
+  background: #fff0f8;
+  border-radius: 20px;
+  padding: 32px;
+  width: 100%;
+  max-width: 440px;
+  border: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+ 
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+ 
+.input-group label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gray);
+}
+ 
+.input-group input {
+  background: #f8f4ff;
+  border: 2px solid rgba(0,0,0,0.1);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--white);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: border-color 0.2s;
+  outline: none;
+}
+ 
+.input-group input:focus {
+  border-color: var(--red);
+}
+ 
+.time-options {
+  display: flex;
+  gap: 10px;
+}
+ 
+.time-btn {
+  flex: 1;
+  background: #f8f4ff;
+  border: 2px solid rgba(0,0,0,0.1);
+  border-radius: 10px;
+  padding: 12px;
+  color: var(--gray);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+ 
+.time-btn.selected,
+.time-btn:hover {
+  border-color: var(--red);
+  color: var(--white);
+  background: rgba(230,57,70,0.15);
+}
+ 
+/* ===== TURN SCREEN ===== */
+#turnScreen {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px;
+  gap: 24px;
+}
+ 
+.turn-badge {
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+ 
+.turn-team {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  letter-spacing: 4px;
+}
+ 
+.turn-team.t1 { color: var(--red); }
+.turn-team.t2 { color: var(--green); }
+ 
+.turn-instruction {
+  color: var(--gray);
+  font-size: 1rem;
+  max-width: 300px;
+  line-height: 1.6;
+}
+ 
+/* ===== PLAY SCREEN ===== */
+#playScreen {
+  padding: 0;
+}
+ 
+.play-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 20px;
+}
+ 
+/* Tabu Card */
+.card-container {
+  width: 100%;
+  max-width: 380px;
+  perspective: 1000px;
+}
+ 
+.tabu-card {
+  background: linear-gradient(135deg, #fff0f5 0%, #fff8ff 100%);
+  border-radius: 24px;
+  border: 2px solid rgba(255,107,138,0.35);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(200,150,180,0.2), 0 0 40px rgba(255,107,138,0.1);
+  animation: cardIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+ 
+.card-header {
+  background: var(--red);
+  padding: 20px 24px;
+  text-align: center;
+}
+ 
+.card-label {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 4px;
+}
+ 
+.card-word {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  letter-spacing: 3px;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+ 
+.tabu-label {
+  background: rgba(255,107,138,0.08);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255,107,138,0.15);
+}
+ 
+.tabu-label .ban-icon {
+  width: 18px;
+  height: 18px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+ 
+.tabu-label span {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 700;
+}
+ 
+.forbidden-list {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+ 
+.forbidden-word {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(255,107,138,0.07);
+  border-radius: 10px;
+  border: 1px solid rgba(255,107,138,0.2);
+  font-weight: 700;
+  font-size: 1rem;
+  color: rgba(45,45,68,0.9);
+  transition: all 0.2s;
+}
+ 
+.forbidden-word .num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  color: var(--red);
+  opacity: 0.6;
+  width: 20px;
+}
+ 
+/* Action buttons */
+.action-btns {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  max-width: 380px;
+}
+ 
+.btn-skip,
+.btn-correct,
+.btn-tabu {
+  flex: 1;
+  border: none;
+  border-radius: 14px;
+  padding: 18px 10px;
+  cursor: pointer;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+ 
+.btn-skip    { background: rgba(122,122,154,0.1); color: var(--gray);  border: 2px solid rgba(122,122,154,0.2); }
+.btn-correct { background: rgba(0,180,160,0.12);   color: var(--green); border: 2px solid rgba(0,180,160,0.3); }
+.btn-tabu    { background: rgba(230,57,70,0.2);    color: var(--red);   border: 2px solid rgba(255,107,138,0.35); }
+ 
+.btn-skip:hover    { background: rgba(122,122,154,0.18); transform: translateY(-2px); }
+.btn-correct:hover { background: rgba(0,180,160,0.2);    transform: translateY(-2px); }
+.btn-tabu:hover    { background: rgba(255,107,138,0.2);  transform: translateY(-2px); }
+ 
+.btn-skip:active,
+.btn-correct:active,
+.btn-tabu:active { transform: translateY(0) scale(0.97); }
+ 
+.btn-icon { font-size: 1.5rem; }
+ 
+/* Round stats */
+.round-stats {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  max-width: 380px;
+}
+ 
+.stat-pill {
+  flex: 1;
+  background: #fff0f8;
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-align: center;
+  border: 1px solid rgba(0,0,0,0.07);
+}
+ 
+.stat-pill .stat-label {
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+ 
+.stat-pill .stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+ 
+.correct-count { color: var(--green); }
+.tabu-count    { color: var(--red); }
+.skip-count    { color: var(--gray); }
+ 
+/* ===== ROUND END SCREEN ===== */
+#roundEndScreen {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px;
+  gap: 24px;
+}
+ 
+.round-result-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.5rem, 6vw, 2.5rem);
+  letter-spacing: 4px;
+  color: var(--gray);
+}
+ 
+.round-points {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4rem, 16vw, 8rem);
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 0 0 40px rgba(255,140,66,0.3);
+}
+ 
+.round-breakdown {
+  background: #fff0f8;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 340px;
+  border: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+ 
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+}
+ 
+.breakdown-row .bd-label { color: var(--gray); }
+.breakdown-row .bd-val   { font-weight: 900; }
+ 
+/* ===== FINAL SCREEN ===== */
+#finalScreen {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 24px;
+  gap: 24px;
+}
+ 
+.winner-badge {
+  font-size: 5rem;
+  animation: bounce 1s infinite alternate;
+}
+ 
+.winner-label {
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+ 
+.winner-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 12vw, 6rem);
+  letter-spacing: 6px;
+  color: var(--accent);
+  text-shadow: 0 0 40px rgba(255,140,66,0.4);
+}
+ 
+.final-scores {
+  background: #fff0f8;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 340px;
+  border: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+ 
+.final-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+ 
+.final-score-row.winner-row {
+  background: rgba(255,140,66,0.1);
+  border: 1px solid rgba(255,140,66,0.3);
+}
+ 
+.final-score-row .fs-name  { font-size: 1rem; }
+.final-score-row .fs-score {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: var(--accent);
+}
+ 
+/* ===== SHARED BUTTONS ===== */
+.btn-start {
+  background: var(--red);
+  border: none;
+  border-radius: 12px;
+  padding: 16px 32px;
+  color: var(--white);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(255,107,138,0.35);
+}
+ 
+.btn-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255,107,138,0.45);
+}
+ 
+.btn-start:active { transform: translateY(0); }
+ 
+.btn-ready {
+  background: var(--accent);
+  border: none;
+  border-radius: 12px;
+  padding: 18px 48px;
+  color: var(--darker);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(255,140,66,0.3);
+}
+ 
+.btn-ready:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255,140,66,0.45);
+}
+ 
+.btn-next-turn {
+  background: var(--green);
+  border: none;
+  border-radius: 12px;
+  padding: 16px 48px;
+  color: var(--darker);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(0,180,160,0.3);
+}
+ 
+.btn-next-turn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,180,160,0.45);
+}
+ 
+.btn-restart {
+  background: var(--red);
+  border: none;
+  border-radius: 12px;
+  padding: 16px 48px;
+  color: var(--white);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(255,107,138,0.35);
+}
+ 
+.btn-restart:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255,107,138,0.45);
+}
+ 
+/* ===== RESPONSIVE ===== */
+@media (max-width: 400px) {
+  .action-btns { gap: 10px; }
+  .btn-skip, .btn-correct, .btn-tabu {
+    padding: 14px 6px;
+    font-size: 0.9rem;
+  }
+}
